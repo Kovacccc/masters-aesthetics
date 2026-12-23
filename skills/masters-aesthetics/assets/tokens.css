@@ -1,0 +1,215 @@
+/*
+ * 意在笔先 · 基础设计变量
+ *
+ * 一画：全站的颜色、字号、间距、圆角、阴影、动效都从这里取。
+ * 颜色使用 OKLCH（现代浏览器均支持）。需要十六进制值或换主色时，运行：
+ *   python scripts/aesthetics.py palette --seed "#你的主色"
+ * 代码里只使用"角色变量"（--color-*），不要直接使用色阶（--ink-*、--accent-*）。
+ *
+ * 暗色：系统是深色时会自动切换。另写一个文件来覆盖颜色时，要连暗色那两段一起覆盖，
+ * 选择器照抄下面的，否则在深色系统上你的颜色不会生效；只做浅色就给 <html> 加 data-theme="light"。
+ */
+
+:root {
+  /* ── 墨分五色：中性色阶（带一点主色色相的灰） ── */
+  --ink-50:  oklch(0.985 0.003 255);
+  --ink-100: oklch(0.962 0.005 255);
+  --ink-200: oklch(0.922 0.007 255);
+  --ink-300: oklch(0.868 0.009 255);
+  --ink-400: oklch(0.782 0.011 255);
+  --ink-500: oklch(0.684 0.012 255);
+  --ink-600: oklch(0.586 0.013 255);
+  --ink-700: oklch(0.498 0.013 255);
+  --ink-800: oklch(0.412 0.012 255);
+  --ink-900: oklch(0.330 0.010 255);
+  --ink-950: oklch(0.235 0.008 255);
+
+  /* ── 主色（黛蓝 / 靛青一路，换主色时整组替换） ── */
+  --accent-50:  oklch(0.975 0.014 255);
+  --accent-100: oklch(0.945 0.030 255);
+  --accent-200: oklch(0.890 0.058 255);
+  --accent-300: oklch(0.810 0.092 255);
+  --accent-400: oklch(0.700 0.125 255);
+  --accent-500: oklch(0.600 0.145 255);
+  --accent-600: oklch(0.520 0.145 255);
+  --accent-700: oklch(0.450 0.130 255);
+  --accent-800: oklch(0.380 0.110 255);
+  --accent-900: oklch(0.310 0.085 255);
+  --accent-950: oklch(0.230 0.060 255);
+
+  /* ── 语义色（只用于状态）：600 用于浅色底，300 用于暗色底，均可作文字 ── */
+  --green-600: oklch(0.520 0.130 150);
+  --amber-600: oklch(0.555 0.125 70);
+  --red-600:   oklch(0.530 0.180 27);
+  --blue-600:  oklch(0.530 0.140 245);
+  --green-300: oklch(0.760 0.130 150);
+  --amber-300: oklch(0.800 0.130 75);
+  --red-300:   oklch(0.720 0.150 27);
+  --blue-300:  oklch(0.750 0.110 245);
+
+  /* ── 角色变量：浅色 ── */
+  --color-bg:             var(--ink-50);
+  --color-surface:        #ffffff;
+  --color-surface-sunken: var(--ink-100);
+  --color-border:         var(--ink-200);
+  --color-border-strong:  var(--ink-600); /* 输入框边框：与底色至少 3:1 */
+  --color-text:           var(--ink-900);
+  --color-text-muted:     var(--ink-700); /* 次要文字：与底色至少 4.5:1 */
+  --color-accent:         var(--accent-600);
+  --color-accent-hover:   var(--accent-700);
+  --color-on-accent:      #ffffff;
+  --color-focus:          var(--accent-500);
+  --color-success:        var(--green-600);
+  --color-warning:        var(--amber-600);
+  --color-danger:         var(--red-600);
+  --color-info:           var(--blue-600);
+
+  /* ── 字体 ── */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC",
+    "Microsoft YaHei", sans-serif;
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong",
+    "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* ── 字阶：大三度 1.25，基准 16px ── */
+  --text-xs:   0.8rem;    /* 12.8px */
+  --text-sm:   0.875rem;  /* 14px，后台正文 */
+  --text-base: 1rem;      /* 16px，前台正文 */
+  --text-lg:   1.25rem;   /* 20px */
+  --text-xl:   1.5625rem; /* 25px */
+  --text-2xl:  1.953rem;  /* 31.25px */
+  --text-3xl:  2.441rem;  /* 39px */
+  --text-4xl:  clamp(2.441rem, 1.9rem + 2.3vw, 3.815rem); /* 39px → 61px */
+
+  --leading-tight: 1.2;
+  --leading-snug:  1.4;
+  --leading-body:  1.6;
+  --leading-cjk:   1.75;
+
+  /* ── 间距：4px 基数 ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* ── 圆角 ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* ── 阴影：一个光源，在上方 ── */
+  --shadow-1: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 1px rgb(16 24 40 / 0.04);
+  --shadow-2: 0 4px 12px -2px rgb(16 24 40 / 0.08), 0 2px 4px -2px rgb(16 24 40 / 0.06);
+  --shadow-3: 0 16px 40px -8px rgb(16 24 40 / 0.18), 0 4px 12px -4px rgb(16 24 40 / 0.08);
+
+  /* ── 动效 ── */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in:  cubic-bezier(0.4, 0, 1, 1);
+
+  /* ── 布局 ── */
+  --measure: 65ch;
+  --measure-cjk: 36em;
+  --container: 1200px;
+
+  color-scheme: light;
+}
+
+/* ── 角色变量：暗色（跟随系统，或手动设置 data-theme="dark"） ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg:             var(--ink-950);
+    --color-surface:        oklch(0.275 0.009 255);
+    --color-surface-sunken: oklch(0.205 0.008 255);
+    --color-border:         var(--ink-800);
+    --color-border-strong:  var(--ink-600);
+    --color-text:           var(--ink-100);
+    --color-text-muted:     var(--ink-400);
+    --color-accent:         var(--accent-300);
+    --color-accent-hover:   var(--accent-200);
+    --color-on-accent:      var(--ink-950);
+    --color-focus:          var(--accent-300);
+    --color-success:        var(--green-300);
+    --color-warning:        var(--amber-300);
+    --color-danger:         var(--red-300);
+    --color-info:           var(--blue-300);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-bg:             var(--ink-950);
+  --color-surface:        oklch(0.275 0.009 255);
+  --color-surface-sunken: oklch(0.205 0.008 255);
+  --color-border:         var(--ink-800);
+  --color-border-strong:  var(--ink-600);
+  --color-text:           var(--ink-100);
+  --color-text-muted:     var(--ink-400);
+  --color-accent:         var(--accent-300);
+  --color-accent-hover:   var(--accent-200);
+  --color-on-accent:      var(--ink-950);
+  --color-focus:          var(--accent-300);
+  --color-success:        var(--green-300);
+  --color-warning:        var(--amber-300);
+  --color-danger:         var(--red-300);
+  --color-info:           var(--blue-300);
+  color-scheme: dark;
+}
+
+/* ── 基础排印 ── */
+html {
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+/* 只写在带 lang 的元素上，其余靠继承；写成 :lang(zh) 会命中每个后代，盖掉标题的行高 */
+[lang|="zh"] {
+  line-height: var(--leading-cjk);
+  line-break: strict;
+}
+
+h1, h2, h3, h4 {
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* 表单控件默认不继承字体，不写这条会变成 13px Arial */
+button, input, select, textarea {
+  font: inherit;
+}
+
+/* ── 焦点：永远可见 ── */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ── 减少动效 ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
