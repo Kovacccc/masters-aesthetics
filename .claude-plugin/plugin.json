@@ -1,0 +1,17 @@
+{
+  "name": "masters-aesthetics",
+  "displayName": "意在笔先",
+  "version": "1.1.0",
+  "description": "从历代大师的诗画与言论蒸馏出的界面审美方法：先立意，再把用户的想法落成页面；提升前台网站与后台管理系统的布局、字体、配色、层次、动效，并守住可达性、性能与安全底线。",
+  "keywords": [
+    "design",
+    "ui",
+    "aesthetics",
+    "frontend",
+    "admin-panel",
+    "dashboard",
+    "design-review",
+    "design-tokens",
+    "chinese-aesthetics"
+  ]
+}
