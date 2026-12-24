@@ -3,7 +3,7 @@ name: masters-aesthetics
 description: 把历代大师（谢赫六法、郭熙三远、石涛、计成园冶、书法章法、二十四诗品、王国维，以及维特鲁威、包豪斯、Rams、Tufte、Alexander 等）的诗画与言论蒸馏成可执行的界面方法，把用户脑中的想法真正落成页面，并提升前台网站与后台管理系统的审美、布局、字体、配色、层次、动效与体验。凡是新建或改版网页、落地页、组件、管理后台、数据看板、表单、表格、App 界面，或用户说“不好看”“没质感”“想要高级感/大气/简约/国风/科技感”“帮我美化/优化 UI”“审一下设计”“把我的想法做成页面”，或用画家、作家、电影、流派来形容想要的界面（“像莫奈”“山水画那种”“王家卫那种感觉”“包豪斯风格”），或提一首曲子、一个游戏、一座房子、一件器物、一个节日，或提一个年代、一个地方、一股潮流（“八十年代那种”“泡沫时期”“国潮”），或念一句诗、歌词，或提一篇名作来说想要的画面（“疑是银河落九天”“像桃花源记那样”），或只说得出一种感觉、只说得出“不太对”，或直接点名“意在笔先”“大师审美”，都应使用本 skill，即使用户没提审美二字。Use it for any web or app UI design, redesign, beautification, design review, design tokens, landing pages, dashboards, admin panels, or turning a vague vision into a polished interface.
 compatibility: 纯 Markdown，适用于任何能读取文件的大模型或智能体；scripts/ 需要 Python 3.8 以上（仅标准库），没有 Python 也能完整使用主流程。
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
 ---
 
 # 意在笔先
