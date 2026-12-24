@@ -8,7 +8,13 @@
 
 你说"庭有枇杷树，今已亭亭如盖矣"。它不画落叶，也不写想念。它看见的是，写的人只说树长大了，没说一句想她。所以页面上只有一扇旧窗，桌上的本子写到一半，十八年没人动过。树一年一年地长，影子爬上墙，屋里慢慢暗下来。
 
+![从一扇旧窗里看出去，枇杷树长满了院子，影子落在白墙上；窗下的桌上摊着一本写到一半的本子](images/loquat.jpg)
+
 你说"鲲之大，不知其几千里也"。它没有把鱼画给你看。黑的海上漂着一条点灯的小船，船底下的海床忽然动了，你才知道那是它的背。
+
+![夜里的海面上停着一条点灯的小船，水底下一片片巨大的鳞，看不见头，也看不见尾](images/kun.jpg)
+
+这两张是照着它画出来的示例页面拍的，里面的人和日子都是编的。
 
 你不用懂设计，也不用会说行话。念一句诗，提一个人，说一种心情，都行。实在说不上来，就说"不太对"，它会先弄清是哪里不对，再去改那一处。
 
@@ -43,6 +49,7 @@
 ```
 masters-aesthetics/
 ├── LICENSE                    授权：MIT
+├── images/                    本页开头的两张图
 ├── .claude-plugin/
 │   ├── plugin.json            Claude Code 插件清单
 │   └── marketplace.json       让本仓库同时充当插件市场，便于团队安装
@@ -74,6 +81,7 @@ masters-aesthetics/
 │           ├── tokens.css         基础设计变量
 │           └── intent-brief.md    立意卡（工单）模板，八步都填在这一张上
 ├── portable/
+│   ├── masters-aesthetics.skill   安装文件（给 Claude 网页版和桌面版上传）
 │   ├── masters-aesthetics.full.md 单文件完整版（给不支持 skill 的模型）
 │   ├── masters-aesthetics.core.md 不含风格词典、人名卡和诗文卡的单文件版（给上下文较小的模型）
 │   └── compact.md                 精简版（放进字数有限的自定义指令）
@@ -91,14 +99,16 @@ claude plugin marketplace add Kovacccc/masters-aesthetics
 claude plugin install masters-aesthetics@aesthetics-market
 ```
 
-已经下载到电脑里的，把第一行最后换成那个文件夹的位置，例如 `./masters-aesthetics`。
+第一行要从 GitHub 取文件，电脑上得先装好 [git](https://git-scm.com/downloads)。
+
+不想装 git，就在仓库首页点绿色的 Code，选 Download ZIP。解压以后，把第一行最后换成文件夹的位置（打开就能看见 README.md 的那一层），例如 `./masters-aesthetics-main`，第二行不变。
 
 装好后会在相关任务中自动触发，也可以手动调用 `/masters-aesthetics:masters-aesthetics`。
 只想当普通 skill 用，也可以把 `skills/masters-aesthetics/` 整个文件夹复制到 `~/.claude/skills/`（个人）或项目的 `.claude/skills/`（团队）。
 
 ### Claude 网页版和桌面版
 
-上传 `masters-aesthetics.skill`（由 `skills/masters-aesthetics/` 打包而成）到管理 skill 的地方。
+先下载 [masters-aesthetics.skill](https://github.com/Kovacccc/masters-aesthetics/raw/main/portable/masters-aesthetics.skill)，再上传到管理 skill 的地方。它就是 `skills/masters-aesthetics/` 打成的包。
 
 ### 其他支持 Agent Skills 标准的智能体
 
@@ -106,13 +116,24 @@ claude plugin install masters-aesthetics@aesthetics-market
 
 ### 不支持 skill 的模型或工具
 
+先看装不装得下。三份单文件版差得很远：
+
+| 文件 | 多长 | 少了什么 |
+|---|---|---|
+| `portable/masters-aesthetics.full.md` | 约 22.5 万字 | 什么都没少，但很多模型一次装不下 |
+| `portable/masters-aesthetics.core.md` | 约 9.4 万字 | 风格词典、人名卡和诗文卡 |
+| `portable/compact.md` | 约 1400 字 | 只留八步、过关和底线 |
+
 | 场景 | 用法 |
 |---|---|
-| 编码助手的规则文件、项目里的 AGENTS.md | 放入或引用 `portable/masters-aesthetics.full.md` |
-| 网页版聊天的"项目 / 知识库 / 自定义助手" | 把 `portable/masters-aesthetics.full.md` 作为知识文件上传 |
-| 上下文较小的模型 | 用 `portable/masters-aesthetics.core.md` 代替 full.md（不到完整版的一半，缺风格词典、人名卡和诗文卡） |
-| 字数有限的自定义指令 | 粘贴 `portable/compact.md` |
-| 通过 API 调用 | 把 `portable/masters-aesthetics.full.md` 作为 system prompt |
+| 能自己翻文件的编码助手 | 把 `skills/masters-aesthetics/` 放进项目，在规则文件（例如 AGENTS.md）里写一句"做页面之前，先读它的 SKILL.md"。不要把长的那两份整份贴进规则文件，每次对话都会从头读一遍 |
+| 网页版聊天的"项目 / 知识库 / 自定义助手" | 把 `full.md` 作为知识文件上传；传不上去，换 `core.md` |
+| 通过 API 调用 | 把 `core.md` 作为 system prompt；模型装得下，再换 `full.md` |
+| 装不下 `core.md` 的模型、字数有限的自定义指令 | 粘贴 `compact.md` |
+
+### 还没试过的
+
+到现在只在 Claude 上用过，别的模型还没试。手机的宽度是在电脑上看的，没拿真手机试过。那两行安装命令，用电脑里的文件夹装成功过，从 GitHub 地址直接装还没试。
 
 ## 怎么提需求效果最好
 
@@ -152,7 +173,7 @@ python scripts/aesthetics.py audit ../../your-project/src
 - 想补一篇文章或一位作家：在 `references/writings.md` 或 `references/writers.md` 对应的表里加一行，原句先到维基文库核对。
 - 想补一位摄影师或一本诗集：在 `references/photographers.md` 或 `references/american-poetry.md` 对应的表里加一行；没看到原作的，名字后面加 ○。
 - 想加入团队常用的说法：在 `references/intent-lexicon.md` 的速查表里加一行。
-- 改完后运行 `python tools/build_portable.py` 重新生成单文件版（Windows 没有 Python 时：`powershell -File tools/build_portable.ps1 -Root .`）。
+- 改完后运行 `python tools/build_portable.py` 重新生成单文件版（Windows 没有 Python 时：`powershell -File tools/build_portable.ps1 -Root .`）。`portable/masters-aesthetics.skill` 不会跟着更新，要把 `skills/masters-aesthetics/` 整个文件夹重新压成 zip，再改名换上去。
 
 ## 关于引文
 
