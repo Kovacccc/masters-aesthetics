@@ -24,7 +24,7 @@
 
 原名「大师审美」。`masters-aesthetics` 是给程序认的编号，规范只收小写英文，所以没有跟着改。
 
-把历代大师的诗、画、书法、园林、建筑与现代设计言论蒸馏成一套做界面的方法，让大模型：
+把历代大师的诗、画、书法、园林、建筑与现代设计言论，还有各国普通人在自己的年代里做出来的样子，蒸馏成一套做界面的方法，让大模型：
 
 1. **先把用户的想法弄清楚**（立意），再落成页面，而不是套一个通用模板。靠的是一套叫"两头一转"的读法，资料里没有的诗、人和说法也能读；用户举几个例子，它找的是背后的规矩，能推到别的主题；
 2. **提升前台网站与后台管理系统的审美**：布局、字体、配色、层次、动效、文案；
@@ -68,6 +68,7 @@ masters-aesthetics/
 │       │   ├── writers.md         诗人作家卡：一读就认出、写了什么、落到页面
 │       │   ├── american-poetry.md 美国诗集卡：整本怎么搭、常见误读、诗和照片怎么配
 │       │   ├── photographers.md   读照片与摄影师卡：五问、薇薇安·迈尔细读、一百多位中外摄影师、网页上的照片
+│       │   ├── currents.md        读潮流与潮流卡：各国普通人在日子有变时怎么穿、怎么住、怎么画，按难处分
 │       │   ├── poem-to-scene.md   读诗成画：一句诗 → 动势 → 首屏或背景；一篇文章 → 页面的走法
 │       │   ├── painting-to-page.md 读画成页：山水、花鸟等画种 → 是哪一种 → 版式
 │       │   ├── water.md           读水：诗人和画家各自的水 → 旋钮 → 页面
@@ -83,7 +84,7 @@ masters-aesthetics/
 ├── portable/
 │   ├── masters-aesthetics.skill   安装文件（给 Claude 网页版和桌面版上传）
 │   ├── masters-aesthetics.full.md 单文件完整版（给不支持 skill 的模型）
-│   ├── masters-aesthetics.core.md 不含风格词典、人名卡和诗文卡的单文件版（给上下文较小的模型）
+│   ├── masters-aesthetics.core.md 不含风格词典、人名卡、诗文卡和潮流卡的单文件版（给上下文较小的模型）
 │   └── compact.md                 精简版（放进字数有限的自定义指令）
 └── tools/
     ├── build_portable.py      修改 skill 后重新生成单文件完整版
@@ -120,8 +121,8 @@ claude plugin install masters-aesthetics@aesthetics-market
 
 | 文件 | 多长 | 少了什么 |
 |---|---|---|
-| `portable/masters-aesthetics.full.md` | 约 24.6 万字 | 什么都没少，但很多模型一次装不下 |
-| `portable/masters-aesthetics.core.md` | 约 9.4 万字 | 风格词典、人名卡和诗文卡 |
+| `portable/masters-aesthetics.full.md` | 约 25.9 万字 | 什么都没少，但很多模型一次装不下 |
+| `portable/masters-aesthetics.core.md` | 约 9.5 万字 | 风格词典、人名卡、诗文卡和潮流卡 |
 | `portable/compact.md` | 约 1400 字 | 只留八步、过关和底线 |
 
 | 场景 | 用法 |
@@ -146,6 +147,7 @@ claude plugin install masters-aesthetics@aesthetics-market
 - "民宿的首页，要像桃花源记那样。"（说一整篇文章也行，模型会照它的次序安排页面，不是贴满桃花）
 - "民宿网站，想要山水画风格。"（只说画种也行，模型会先说出它理解的是哪一种山水，让你纠正）
 - "关于我们那一页，想要薇薇安·迈尔那种。"（点到摄影师也行，模型学的是她站在哪、裁掉什么，不会拿她的照片来贴）
+- "想要八十年代那种感觉。"（说一个年代、一股潮流也行，模型会先问是哪里的八十年代，再去看那几年的人缺什么、忽然有了什么，不是加一层做旧的滤镜）
 - "不太对。"（说不清哪里不对也行，模型会先弄清是意思不对、样子不对还是卡顿，只改那一层）
 
 模型会先用一句话复述它读到的意思，说不准时给出两张小样或一个问题，再动手；交付时附上"意→象→形 对照表"，说明你的每个想法体现在页面的哪里。
@@ -172,6 +174,7 @@ python scripts/aesthetics.py audit ../../your-project/src
 - 想让模型更准地认识某位大师：在 `references/masters-east.md` 或 `references/masters-west.md` 对应的表里加一行，把那幅画里真有的东西写清楚。
 - 想补一篇文章或一位作家：在 `references/writings.md` 或 `references/writers.md` 对应的表里加一行，原句先到维基文库核对。
 - 想补一位摄影师或一本诗集：在 `references/photographers.md` 或 `references/american-poetry.md` 对应的表里加一行；没看到原作的，名字后面加 ○。
+- 想补一股潮流：在 `references/currents.md` 对应的难处下面加一行，先写清那几年日子怎么了；多半凭回忆的，名字后面加 ○。
 - 想加入团队常用的说法：在 `references/intent-lexicon.md` 的速查表里加一行。
 - 改完后运行 `python tools/build_portable.py` 重新生成单文件版（Windows 没有 Python 时：`powershell -File tools/build_portable.ps1 -Root .`）。`portable/masters-aesthetics.skill` 不会跟着更新，要把 `skills/masters-aesthetics/` 整个文件夹重新压成 zip，再改名换上去。
 
