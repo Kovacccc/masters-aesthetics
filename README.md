@@ -64,10 +64,10 @@ masters-aesthetics/
 │       │   ├── style-index.md     听意与风格联想词典：人名、作品、氛围词 → 提示词
 │       │   ├── masters-east.md    大师人名卡·东方：一眼认出、名作画了什么、别搞错什么
 │       │   ├── masters-west.md    大师人名卡·西方与世界：同上
-│       │   ├── writings.md        诗文名篇卡：核对过的原句、怎么走、别搞错什么
+│       │   ├── writings.md        诗文名篇卡：中国和外国的名篇，核对过的原句、怎么走、别搞错什么
 │       │   ├── writers.md         诗人作家卡：一读就认出、写了什么、落到页面
 │       │   ├── american-poetry.md 美国诗集卡：整本怎么搭、常见误读、诗和照片怎么配
-│       │   ├── photographers.md   读照片与摄影师卡：五问、薇薇安·迈尔细读、网页上的照片
+│       │   ├── photographers.md   读照片与摄影师卡：五问、薇薇安·迈尔细读、一百多位中外摄影师、网页上的照片
 │       │   ├── poem-to-scene.md   读诗成画：一句诗 → 动势 → 首屏或背景；一篇文章 → 页面的走法
 │       │   ├── painting-to-page.md 读画成页：山水、花鸟等画种 → 是哪一种 → 版式
 │       │   ├── water.md           读水：诗人和画家各自的水 → 旋钮 → 页面
@@ -120,7 +120,7 @@ claude plugin install masters-aesthetics@aesthetics-market
 
 | 文件 | 多长 | 少了什么 |
 |---|---|---|
-| `portable/masters-aesthetics.full.md` | 约 22.5 万字 | 什么都没少，但很多模型一次装不下 |
+| `portable/masters-aesthetics.full.md` | 约 24.6 万字 | 什么都没少，但很多模型一次装不下 |
 | `portable/masters-aesthetics.core.md` | 约 9.4 万字 | 风格词典、人名卡和诗文卡 |
 | `portable/compact.md` | 约 1400 字 | 只留八步、过关和底线 |
 
