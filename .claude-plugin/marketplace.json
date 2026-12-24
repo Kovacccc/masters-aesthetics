@@ -9,7 +9,7 @@
       "name": "masters-aesthetics",
       "source": "./",
       "description": "从历代大师的诗画与言论蒸馏出的界面审美方法：先立意，再落形；提升前台与后台页面的审美与体验，并守住可达性、性能与安全底线。",
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   ]
 }
