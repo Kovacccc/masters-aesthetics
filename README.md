@@ -125,8 +125,8 @@ claude plugin install masters-aesthetics@aesthetics-market
 
 | 文件 | 多长 | 少了什么 |
 |---|---|---|
-| `portable/masters-aesthetics.full.md` | 约 31.4 万字 | 什么都没少，但很多模型一次装不下 |
-| `portable/masters-aesthetics.core.md` | 约 9.6 万字 | 风格词典，和各种查错用的卡（人名、诗文、潮流、电影、器物、节日等） |
+| `portable/masters-aesthetics.full.md` | 约 31.2 万字 | 什么都没少，但很多模型一次装不下 |
+| `portable/masters-aesthetics.core.md` | 约 9.4 万字 | 风格词典，和各种查错用的卡（人名、诗文、潮流、电影、器物、节日等） |
 | `portable/compact.md` | 约 1400 字 | 只留八步、过关和底线 |
 
 | 场景 | 用法 |
