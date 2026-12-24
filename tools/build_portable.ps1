@@ -52,7 +52,11 @@ $apps = @(
     @('十七', 'references/american-poetry.md'),
     @('十八', 'references/photographers.md'),
     @('十九', 'references/walkthrough.md'),
-    @('二十', 'references/currents.md')
+    @('二十', 'references/currents.md'),
+    @('二十一', 'references/tang-poems.md'),
+    @('二十二', 'references/screen-and-sound.md'),
+    @('二十三', 'references/places-and-things.md'),
+    @('二十四', 'references/signs-and-days.md')
 )
 foreach ($a in $apps) {
     if ($skip -contains $a[1]) { continue }
@@ -60,7 +64,7 @@ foreach ($a in $apps) {
     $t = if ($r[0]) { $r[0] } else { $a[1] }
     $parts.Add(("## 附录{0} · {1}（{2}）`n`n{3}" -f $a[0], $t, $a[1], $r[1]))
 }
-$parts.Add(("## 附录二十一 · 基础设计变量（assets/tokens.css）`n`n``````css`n{0}`n``````" -f (ReadT 'assets/tokens.css').Trim()))
+$parts.Add(("## 附录二十五 · 基础设计变量（assets/tokens.css）`n`n``````css`n{0}`n``````" -f (ReadT 'assets/tokens.css').Trim()))
 $content = ($parts -join "`n`n---`n`n") + "`n"
 [IO.File]::WriteAllText($outFile, $content, $utf8)
 $bytes = [IO.File]::ReadAllBytes($outFile)
@@ -69,4 +73,4 @@ $sha = [BitConverter]::ToString((New-Object Security.Cryptography.SHA256Managed)
 }
 
 Build $out $header @()
-Build (Join-Path $Root 'portable\masters-aesthetics.core.md') ($header + "`n`n" + $coreNote) @('references/style-index.md', 'references/masters-east.md', 'references/masters-west.md', 'references/writings.md', 'references/writers.md', 'references/american-poetry.md', 'references/photographers.md', 'references/currents.md')
+Build (Join-Path $Root 'portable\masters-aesthetics.core.md') ($header + "`n`n" + $coreNote) @('references/style-index.md', 'references/masters-east.md', 'references/masters-west.md', 'references/writings.md', 'references/writers.md', 'references/american-poetry.md', 'references/photographers.md', 'references/currents.md', 'references/tang-poems.md', 'references/screen-and-sound.md', 'references/places-and-things.md', 'references/signs-and-days.md')

@@ -8,7 +8,7 @@
     python tools/build_portable.py
 
 输出：portable/masters-aesthetics.full.md（完整）
-      portable/masters-aesthetics.core.md（不含风格词典、大师人名卡、诗文卡、摄影师卡和潮流卡，给上下文较小的模型）
+      portable/masters-aesthetics.core.md（不含风格词典和各种查错用的卡，给上下文较小的模型）
 只读取 skills/masters-aesthetics/ 下的文件，只写这两个输出文件。
 """
 
@@ -41,10 +41,14 @@ APPENDICES = [
     ("十八", "references/photographers.md"),
     ("十九", "references/walkthrough.md"),
     ("二十", "references/currents.md"),
+    ("二十一", "references/tang-poems.md"),
+    ("二十二", "references/screen-and-sound.md"),
+    ("二十三", "references/places-and-things.md"),
+    ("二十四", "references/signs-and-days.md"),
 ]
 # 精简上下文的版本不收这几份
-CORE_SKIP = ("references/style-index.md", "references/masters-east.md", "references/masters-west.md", "references/writings.md", "references/writers.md", "references/american-poetry.md", "references/photographers.md", "references/currents.md")
-CSS_APPENDIX = ("二十一", "assets/tokens.css", "基础设计变量")
+CORE_SKIP = ("references/style-index.md", "references/masters-east.md", "references/masters-west.md", "references/writings.md", "references/writers.md", "references/american-poetry.md", "references/photographers.md", "references/currents.md", "references/tang-poems.md", "references/screen-and-sound.md", "references/places-and-things.md", "references/signs-and-days.md")
+CSS_APPENDIX = ("二十五", "assets/tokens.css", "基础设计变量")
 
 HEADER = """<!-- 本文件由 tools/build_portable.py 生成。请修改 skills/masters-aesthetics/ 下的源文件，再重新生成。 -->
 
@@ -58,7 +62,7 @@ HEADER = """<!-- 本文件由 tools/build_portable.py 生成。请修改 skills/
 """
 
 
-CORE_NOTE = """**这是精简上下文的版本**：没有收入"听意与风格联想词典"（references/style-index.md，即附录八）、"大师人名卡"（references/masters-east.md、references/masters-west.md，即附录十二、十三）、"诗文名篇卡"（references/writings.md，即附录十四）、"诗人作家卡"（references/writers.md，即附录十五）、"美国诗集卡"（references/american-poetry.md，即附录十七）、"读照片与摄影师卡"（references/photographers.md，即附录十八）和"读潮流与潮流卡"（references/currents.md，即附录二十）。这些都是用来查错的；读懂需求靠的是"两头一转"（references/reading.md，即附录十六），没有它们也照样能读。
+CORE_NOTE = """**这是精简上下文的版本**：没有收入"听意与风格联想词典"（references/style-index.md，即附录八）、"大师人名卡"（references/masters-east.md、references/masters-west.md，即附录十二、十三）、"诗文名篇卡"（references/writings.md，即附录十四）、"诗人作家卡"（references/writers.md，即附录十五）、"美国诗集卡"（references/american-poetry.md，即附录十七）、"读照片与摄影师卡"（references/photographers.md，即附录十八）、"读潮流与潮流卡"（references/currents.md，即附录二十）、"唐诗三百首"（references/tang-poems.md，即附录二十一）、"电影、动画、音乐、游戏"（references/screen-and-sound.md，即附录二十二）、"建筑、园林、器物、日用设计"（references/places-and-things.md，即附录二十三）和"字体海报与符号、节日习俗、神话传说"（references/signs-and-days.md，即附录二十四）。这些都是用来查错的；读懂需求靠的是"两头一转"（references/reading.md，即附录十六），没有它们也照样能读。
 用户提到某位作者、作品或流派时，按你自己的了解，用明暗、浓淡、疏密、曲直、动静五个维度说出你的理解，请他确认后再动手；不了解就直说，请他给一张图或一个链接。说到某幅具体作品时，左右、数量、颜色、有没有人这类细节，没有把握就不要说死。
 用户提到一个年代、一个地方、一股潮流时，先答四问再动手：那几年日子怎么了（缺什么，不许什么，忽然有了什么）；谁先开始，手边有什么；一眼认得出什么，做给谁看；后来怎样。只学样子，得到的是一层滤镜。
 """
