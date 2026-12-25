@@ -8,7 +8,7 @@
 需要色板、字阶或对比度时，按附录二"手艺与数值"里的数值和公式手工完成；查工单时，对着每步末尾的"过关"自己逐条答。
 第一次用，先看"怎么走"那一节和附录十九"走一遍"，再动手；其余附录走到哪一步才翻哪一份。
 
-**这是精简上下文的版本**：没有收入"听意与风格联想词典"（references/style-index.md，即附录八）、"大师人名卡"（references/masters-east.md、references/masters-west.md，即附录十二、十三）、"诗文名篇卡"（references/writings.md，即附录十四）、"诗人作家卡"（references/writers.md，即附录十五）、"美国诗集卡"（references/american-poetry.md，即附录十七）、"读照片与摄影师卡"（references/photographers.md，即附录十八）、"读潮流与潮流卡"（references/currents.md，即附录二十）、"唐诗三百首"（references/tang-poems.md，即附录二十一）、"电影、动画、音乐、游戏"（references/screen-and-sound.md，即附录二十二）、"建筑、园林、器物、日用设计"（references/places-and-things.md，即附录二十三）和"字体海报与符号、节日习俗、神话传说"（references/signs-and-days.md，即附录二十四）。这些都是用来查错的；读懂需求靠的是"两头一转"（references/reading.md，即附录十六），没有它们也照样能读。
+**这是精简上下文的版本**：没有收入"听意与风格联想词典"（references/style-index.md，即附录八）、"大师人名卡"（references/masters-east.md、references/masters-west.md，即附录十二、十三）、"诗文名篇卡"（references/writings.md，即附录十四）、"诗人作家卡"（references/writers.md，即附录十五）、"美国诗集卡"（references/american-poetry.md，即附录十七）、"读照片与摄影师卡"（references/photographers.md，即附录十八）、"读潮流与潮流卡"（references/currents.md，即附录二十）、"唐诗三百首"（references/tang-poems.md，即附录二十一）、"电影、动画、音乐、游戏"（references/screen-and-sound.md，即附录二十二）、"建筑、园林、器物、日用设计"（references/places-and-things.md，即附录二十三）、"字体海报与符号、节日习俗、神话传说"（references/signs-and-days.md，即附录二十四）和"诗词集卡"（references/poetry-books.md，即附录二十五）。这些都是用来查错的；读懂需求靠的是"两头一转"（references/reading.md，即附录十六），没有它们也照样能读。
 用户提到某位作者、作品或流派时，按你自己的了解，用明暗、浓淡、疏密、曲直、动静五个维度说出你的理解，请他确认后再动手；不了解就直说，请他给一张图或一个链接。说到某幅具体作品时，左右、数量、颜色、有没有人这类细节，没有把握就不要说死。
 用户提到一个年代、一个地方、一股潮流时，先答四问再动手：那几年日子怎么了（缺什么，不许什么，忽然有了什么）；谁先开始，手边有什么；一眼认得出什么，做给谁看；后来怎样。只学样子，得到的是一层滤镜。
 
@@ -133,7 +133,7 @@
 | 一位作家 | 先定哪一篇、哪个时期，再把口气变成文案和节奏 | references/writers.md 按人名搜 |
 | 一位大师、一幅具体的画 | 先对人，再对画，同一个人的不同画可以相反。左右、数量、颜色、有没有人，只说卡上有的；名字后面有 ○ 的，说明细节是凭文字资料；卡上没有就直说没把握，请他给图或链接 | references/masters-east.md（中国、日本、韩国、西亚、南亚）、references/masters-west.md（其余） |
 | 一位摄影师、一张照片，或页面要用照片 | 先问人站在哪、隔着什么、切掉什么、对方知不知道、为什么是这一刻。学取景和裁切，不贴原作 | references/photographers.md 按人名搜 |
-| 一本诗集、一首美国诗 | 整本怎么搭，网站就可以怎么搭；单篇先查有没有常见的误读 | references/american-poetry.md 按书名、篇名或人名搜 |
+| 一本诗集、词集、歌集，或一首美国诗 | 看整本：谁编的，什么放在头尾，挨着的两首凭什么挨着。整本怎么搭，网站就可以怎么搭；单篇先查有没有常见的误读 | references/poetry-books.md 按书名或国家搜；美国的在 references/american-poetry.md，按书名、篇名或人名搜 |
 | 一个画种、一张图 | 画种不是风格，同样叫山水，有的九成是空的，有的一点不留白。先说是哪一种，再借它的章法排版，不贴画当壁纸 | references/painting-to-page.md |
 | 水：江河湖海、雨、鱼虾、茶、船 | 先说是谁的水、画不画出来，不要一律蓝色波浪 | references/water.md |
 | 一个年代、一个地方、一股潮流（八十年代、东德、泡沫时期、国潮），或一群人的打扮、房子、车、招牌 | 样子是被当时的日子逼出来的：先问缺什么、不许什么、忽然有了什么，手边有什么。只学样子就成了滤镜 | references/currents.md 按名字或国家搜，没有就用它第 1 节的四问 |
@@ -2657,7 +2657,7 @@ WCAG 2 相对亮度：
 
 ### 9 资料怎么用
 
-人名卡、名篇卡、唐诗卡、潮流卡、电影音乐卡、建筑器物卡、字体节日卡、风格词典都是用来**查错**的，不是答案。只在两个时候翻：
+人名卡、名篇卡、诗集卡、唐诗卡、潮流卡、电影音乐卡、建筑器物卡、字体节日卡、风格词典都是用来**查错**的，不是答案。只在两个时候翻：
 
 - 第一步，弄清原物：是谁，画了什么，前后句是什么；
 - 第 5 节，读完以后对一遍"别搞错什么"。
@@ -2782,7 +2782,7 @@ WCAG 2 相对亮度：
 
 ---
 
-## 附录二十五 · 基础设计变量（assets/tokens.css）
+## 附录二十六 · 基础设计变量（assets/tokens.css）
 
 ```css
 /*
