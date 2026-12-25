@@ -3,7 +3,7 @@ name: masters-aesthetics
 description: 把历代大师（谢赫六法、郭熙三远、石涛、计成园冶、书法章法、二十四诗品、王国维，以及维特鲁威、包豪斯、Rams、Tufte、Alexander 等）的诗画与言论蒸馏成可执行的界面方法，把用户脑中的想法真正落成页面，并提升前台网站与后台管理系统的审美、布局、字体、配色、层次、动效与体验。凡是新建或改版网页、落地页、组件、管理后台、数据看板、表单、表格、App 界面，或用户说“不好看”“没质感”“想要高级感/大气/简约/国风/科技感”“帮我美化/优化 UI”“审一下设计”“把我的想法做成页面”，或用画家、作家、电影、流派来形容想要的界面（“像莫奈”“山水画那种”“王家卫那种感觉”“包豪斯风格”），或提一首曲子、一个游戏、一座房子、一件器物、一个节日，或提一个年代、一个地方、一股潮流（“八十年代那种”“泡沫时期”“国潮”），或念一句诗、歌词，或提一篇名作来说想要的画面（“疑是银河落九天”“像桃花源记那样”），或只说得出一种感觉、只说得出“不太对”，或直接点名“意在笔先”“大师审美”，都应使用本 skill，即使用户没提审美二字。Use it for any web or app UI design, redesign, beautification, design review, design tokens, landing pages, dashboards, admin panels, or turning a vague vision into a polished interface.
 compatibility: 纯 Markdown，适用于任何能读取文件的大模型或智能体；scripts/ 需要 Python 3.8 以上（仅标准库），没有 Python 也能完整使用主流程。
 metadata:
-  version: "1.4.2"
+  version: "1.5.0"
 ---
 
 # 意在笔先
@@ -125,7 +125,7 @@ metadata:
 | 一位作家 | 先定哪一篇、哪个时期，再把口气变成文案和节奏 | references/writers.md 按人名搜 |
 | 一位大师、一幅具体的画 | 先对人，再对画，同一个人的不同画可以相反。左右、数量、颜色、有没有人，只说卡上有的；名字后面有 ○ 的，说明细节是凭文字资料；卡上没有就直说没把握，请他给图或链接 | references/masters-east.md（中国、日本、韩国、西亚、南亚）、references/masters-west.md（其余） |
 | 一位摄影师、一张照片，或页面要用照片 | 先问人站在哪、隔着什么、切掉什么、对方知不知道、为什么是这一刻。学取景和裁切，不贴原作 | references/photographers.md 按人名搜 |
-| 一本诗集、一首美国诗 | 整本怎么搭，网站就可以怎么搭；单篇先查有没有常见的误读 | references/american-poetry.md 按书名、篇名或人名搜 |
+| 一本诗集、词集、歌集，或一首美国诗 | 看整本：谁编的，什么放在头尾，挨着的两首凭什么挨着。整本怎么搭，网站就可以怎么搭；单篇先查有没有常见的误读 | references/poetry-books.md 按书名或国家搜；美国的在 references/american-poetry.md，按书名、篇名或人名搜 |
 | 一个画种、一张图 | 画种不是风格，同样叫山水，有的九成是空的，有的一点不留白。先说是哪一种，再借它的章法排版，不贴画当壁纸 | references/painting-to-page.md |
 | 水：江河湖海、雨、鱼虾、茶、船 | 先说是谁的水、画不画出来，不要一律蓝色波浪 | references/water.md |
 | 一个年代、一个地方、一股潮流（八十年代、东德、泡沫时期、国潮），或一群人的打扮、房子、车、招牌 | 样子是被当时的日子逼出来的：先问缺什么、不许什么、忽然有了什么，手边有什么。只学样子就成了滤镜 | references/currents.md 按名字或国家搜，没有就用它第 1 节的四问 |
