@@ -67,6 +67,7 @@ masters-aesthetics/
 │       │   ├── writings.md        诗文名篇卡：中国和外国的名篇，核对过的原句、怎么走、别搞错什么
 │       │   ├── writers.md         诗人作家卡：一读就认出、写了什么、落到页面
 │       │   ├── american-poetry.md 美国诗集卡：整本怎么搭、常见误读、诗和照片怎么配
+│       │   ├── poetry-books.md    诗词集卡：中国和各国的诗集词集，看谁编的、头尾是什么、靠什么不散
 │       │   ├── photographers.md   读照片与摄影师卡：五问、薇薇安·迈尔细读、一百多位中外摄影师、网页上的照片
 │       │   ├── currents.md        读潮流与潮流卡：各国普通人在日子有变时怎么穿、怎么住、怎么画，按难处分
 │       │   ├── tang-poems.md      唐诗三百首：按处境分，每首要紧的一句、其实在说什么
@@ -125,8 +126,8 @@ claude plugin install masters-aesthetics@aesthetics-market
 
 | 文件 | 多长 | 少了什么 |
 |---|---|---|
-| `portable/masters-aesthetics.full.md` | 约 31.2 万字 | 什么都没少，但很多模型一次装不下 |
-| `portable/masters-aesthetics.core.md` | 约 9.4 万字 | 风格词典，和各种查错用的卡（人名、诗文、潮流、电影、器物、节日等） |
+| `portable/masters-aesthetics.full.md` | 约 33.1 万字 | 什么都没少，但很多模型一次装不下 |
+| `portable/masters-aesthetics.core.md` | 约 9.4 万字 | 风格词典，和各种查错用的卡（人名、诗文、诗集、潮流、电影、器物、节日等） |
 | `portable/compact.md` | 约 1400 字 | 只留八步、过关和底线 |
 
 | 场景 | 用法 |
@@ -178,7 +179,7 @@ python scripts/aesthetics.py audit ../../your-project/src
 - 想让某个名字或词语指向某种风格：在 `references/style-index.md` 对应的表里加一行，或在已有那一行的"联想词"里补一个词。只是多一个人名时，加到第 12 节"人名速查"就够了。
 - 想让模型更准地认识某位大师：在 `references/masters-east.md` 或 `references/masters-west.md` 对应的表里加一行，把那幅画里真有的东西写清楚。
 - 想补一篇文章或一位作家：在 `references/writings.md` 或 `references/writers.md` 对应的表里加一行，原句先到维基文库核对。
-- 想补一位摄影师或一本诗集：在 `references/photographers.md` 或 `references/american-poetry.md` 对应的表里加一行；没看到原作的，名字后面加 ○。
+- 想补一位摄影师或一本诗集：在 `references/photographers.md`、`references/poetry-books.md`（美国的在 `references/american-poetry.md`）对应的表里加一行；没看到原作、没查实的，名字后面加 ○。
 - 想补一股潮流：在 `references/currents.md` 对应的难处下面加一行，先写清那几年日子怎么了；多半凭回忆的，名字后面加 ○。
 - 想补一首唐诗、一部电影、一件器物或一个节日：在 `references/tang-poems.md`、`references/screen-and-sound.md`、`references/places-and-things.md`、`references/signs-and-days.md` 对应的表里加一行；没找到来源核对的，名字后面加 ○。
 - 想加入团队常用的说法：在 `references/intent-lexicon.md` 的速查表里加一行。
